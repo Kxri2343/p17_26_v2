@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Login Page</title>
+<style>
+  /* Global Styling */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+
+
+
+  body, html {
+    height: 100%;
+    background-color: #f2f2f2;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(135deg, #100101, #16ee4f);
+  }
+
+
+
+
+  h1 {
+    text-align: center;
+    font-size: 3em;
+    color: white;
+    margin-bottom: 20px;
+    font-family: 'Roboto', sans-serif;
+  }
+
+
+
+
+  /* Fancy Animations for the Background Shirt */
+  .shirt {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: floatShirt 8s infinite ease-in-out;
+  }
+
+
+
+
+  .shirt img {
+    width: 200px;
+    height: auto;
+    transform-origin: center;
+  }
+
+
+
+
+  @keyframes floatShirt {
+    0%, 100% {
+      transform: translateX(-50%) rotate(0deg);
+    }
+    50% {
+      transform: translateX(-50%) rotate(15deg) translateY(-20px);
+    }
+  }
+
+
+
+
+  /* Styling for the Login Form */
+  .login-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    position: relative;
+    z-index: 1;
+    animation: slideIn 1s ease-out;
+  }
+
+
+
+
+  /* Animation for the login form */
+  @keyframes slideIn {
+    0% {
+      transform: translateY(50px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+
+
+
+  .login-container h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+
+
+
+  .input-group {
+    margin-bottom: 15px;
+    position: relative;
+  }
+
+
+
+
+  .input-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border 0.3s;
+  }
+
+
+
+
+  .input-group input:focus {
+    border: 1px solid #ff6b6b;
+  }
+
+
+
+
+  .input-group label {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 0.9em;
+    color: #555;
+    background-color: white;
+    padding: 0 5px;
+  }
+
+
+
+
+  .btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #061907;
+    color: white;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+
+
+
+  .btn-login:hover {
+    background-color: #2fd50e;
+  }
+
+
+
+
+  /* Fancy Hover Effect on Button */
+  .btn-login:active {
+    transform: scale(0.98);
+  }
+
+
+
+
+  /* Footer Styling */
+  .footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 1em;
+    color: #fff;
+    text-align: center;
+  }
+
+
+
+
+</style>
+</head>
+<body>
+
+
+
+
+<!-- Floating Shirt Animation -->
+<div class="shirt">
+  <img src="https://www.pngmart.com/files/15/T-Shirt-Free-Download-PNG.png" alt="Shirt">
+</div>
+
+
+
+
+<!-- Login Form -->
+<div class="login-container">
+  <h2>Login</h2>
+  <form id="loginForm">
+    <div class="input-group">
+      <input type="text" id="username" placeholder=" " required>
+      <label for="username">Username</label>
+    </div>
+    <div class="input-group">
+      <input type="password" id="password" placeholder=" " required>
+      <label for="password">Password</label>
+    </div>
+    <button type="submit" class="btn-login">Login</button>
+  </form>
+</div>
+
+
+
+
+<!-- Footer Text -->
+<div class="footer">
+  <p>Don't have an account? <a href="#" style="color: #010904;">Sign Up</a></p>
+</div>
+
+
+
+
+<script>
+  // Simple login function (for demonstration)
+  document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent form submission
+
+
+
+
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+
+
+
+    if (username && password) {
+      // Redirect to home page after successful login
+      window.location.href = 'home.html'; // Redirect to the home page
+    } else {
+      alert('Please enter both username and password.');
+    }
+  });
+</script>
+</body>
+</html>

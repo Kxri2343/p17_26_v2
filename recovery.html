@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | YourApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-custom text-white py-6 px-8 text-center">
+                <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-lock text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">Forgot Password?</h1>
+                <p class="text-white text-opacity-90 mt-2">Enter your email to reset your password</p>
+            </div>
+            
+            <!-- Form -->
+            <div class="p-8">
+                <form id="forgotForm" class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                required 
+                                placeholder="your@email.com"
+                                class="input-focus pl-10 w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-indigo-500 transition duration-200"
+                            >
+                        </div>
+                        <p id="emailError" class="mt-1 text-sm text-red-600 hidden">Please enter a valid email address</p>
+                    </div>
+                    
+                    <div>
+                        <button 
+                            type="submit" 
+                            id="submitBtn"
+                            class="w-full bg-gradient-custom text-white py-3 px-4 rounded-lg font-medium hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 flex items-center justify-center"
+                        >
+                            <span id="btnText">Send Reset Link</span>
+                            <i id="btnSpinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <a href="login.html" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to login
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Success Modal (hidden by default) -->
+        <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-white rounded-xl max-w-md w-full p-8 text-center animate-fade-in">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-green-500 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Email Sent!</h3>
+                <p class="text-gray-600 mb-6">We've sent a password reset link to your email address. Please check your inbox.</p>
+                <button 
+                    id="closeModalBtn"
+                    class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200"
+                >
+                    Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('forgotForm');
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const successModal = document.getElementById('successModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            
+            // Validate email on input
+            emailInput.addEventListener('input', function() {
+                if (!isValidEmail(emailInput.value)) {
+                    emailError.classList.remove('hidden');
+                    emailInput.classList.add('border-red-500');
+                } else {
+                    emailError.classList.add('hidden');
+                    emailInput.classList.remove('border-red-500');
+                }
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = emailInput.value.trim();
+                
+                if (!isValidEmail(email)) {
+                    emailError.classList.remove('hidden');
+                    emailInput.classList.add('border-red-500', 'shake');
+                    setTimeout(() => {
+                        emailInput.classList.remove('shake');
+                    }, 500);
+                    return;
+                }
+                
+                // Simulate API call
+                submitBtn.disabled = true;
+                btnText.textContent = 'Sending...';
+                btnSpinner.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Send Reset Link';
+                    btnSpinner.classList.add('hidden');
+                    
+                    // Show success modal
+                    successModal.classList.remove('hidden');
+                    form.reset();
+                }, 2000);
+            });
+            
+            // Close modal
+            closeModalBtn.addEventListener('click', function() {
+                successModal.classList.add('hidden');
+            });
+            
+            // Click outside modal to close
+            successModal.addEventListener('click', function(e) {
+                if (e.target === successModal) {
+                    successModal.classList.add('hidden');
+                }
+            });
+            
+            // Email validation function
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+        });
+    </script>
+</body>
+</html>
